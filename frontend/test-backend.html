@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .success {
+            background: #d1fae5;
+            border: 1px solid #34d399;
+            color: #065f46;
+        }
+        .error {
+            background: #fee2e2;
+            border: 1px solid #f87171;
+            color: #991b1b;
+        }
+        .info {
+            background: #dbeafe;
+            border: 1px solid #60a5fa;
+            color: #1e3a8a;
+        }
+        .test-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9fafb;
+            border-left: 4px solid #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 RAG Backend Connection Test</h1>
+        <p>This tool helps diagnose connection issues with the RAG Chatbot API backend.</p>
+        
+        <div>
+            <button onclick="testBasicHealth()">Test Basic Health</button>
+            <button onclick="testFullHealth()">Test Full Health</button>
+            <button onclick="testStats()">Test Stats Endpoint</button>
+            <button onclick="testAll()">Run All Tests</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+
+        function showResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function testBasicHealth() {
+            clearResults();
+            showResult('Testing basic health endpoint...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ SUCCESS: Backend is running!\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`⚠️ WARNING: Backend responded but with unexpected data:\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ ERROR: Cannot connect to backend\n\nError: ${error.message}\n\nMake sure:\n1. Backend server is running on http://localhost:5000\n2. No firewall blocking the connection\n3. CORS is enabled on the backend`, 'error');
+            }
+        }
+
+        async function testFullHealth() {
+            clearResults();
+            showResult('Testing full health endpoint...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/health/full`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(`✅ SUCCESS: Full health check passed!\n\nOverall Status: ${data.overall}\n\nComponents:\n${JSON.stringify(data.components, null, 2)}`, 'success');
+                } else {
+                    showResult(`⚠️ WARNING: Health check failed\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ ERROR: Cannot connect to backend\n${error.message}`, 'error');
+            }
+        }
+
+        async function testStats() {
+            clearResults();
+            showResult('Testing stats endpoint...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/ingest/stats`);
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ SUCCESS: Stats retrieved!\n\nTotal Documents: ${data.total_documents}\nCollection: ${data.collection_name}`, 'success');
+                } else {
+                    showResult(`⚠️ WARNING: Stats endpoint responded with error\n${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ ERROR: Cannot connect to stats endpoint\n${error.message}`, 'error');
+            }
+        }
+
+        async function testAll() {
+            clearResults();
+            showResult('Running all tests...', 'info');
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testBasicHealth();
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testFullHealth();
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testStats();
+            
+            showResult('\n✨ All tests completed!', 'info');
+        }
+    </script>
+</body>
+</html>

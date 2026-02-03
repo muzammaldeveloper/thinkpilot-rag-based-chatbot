@@ -1,0 +1,5 @@
+{
+  "name": "ThinkPilot",
+  "description": "Professional Multi-Source RAG Assistant powered by Gemini 3 Flash.",
+  "requestFramePermissions": []
+}

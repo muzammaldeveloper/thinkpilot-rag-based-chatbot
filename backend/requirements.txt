@@ -1,0 +1,28 @@
+## Requirements for backend
+
+flask # app framework
+flask-cors # CORS support
+python-dotenv # load environment variables
+marshmallow # validation
+
+langchain # RAG framework
+langchain-openai # OpenAI integration
+langchain-community # community contributions
+langchain-core # core langchain components
+langchain-text-splitters # text splitting utilities
+
+chromadb # vector database
+
+sentence-transformers # embedding models
+
+# loaders for different file types
+pypdf # pdf processing
+pytesseract  # OCR
+pillow # image processing
+unstructured[all-docs] # LangChain document loaders (includes image OCR)
+beautifulsoup4 # HTML parsing
+lxml # HTML/XML parser
+requests # HTTP requests
+youtube-transcript-api # YouTube transcripts
+
+#openai compatibility 

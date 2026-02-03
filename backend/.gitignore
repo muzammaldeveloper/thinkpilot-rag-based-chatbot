@@ -1,0 +1,49 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+wheels/
+*.egg-info
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+src/logs/*.log
+
+# Uploads & ChromaDB
+src/uploads/*
+!src/uploads/.gitkeep
+src/chroma_db/*
+!src/chroma_db/.gitkeep
+
+# Test files
+test_*.png
+test_*.jpg
+
+# UV lock file (optional - comment if you want to track it)
+# uv.lock
